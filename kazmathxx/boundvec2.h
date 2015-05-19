@@ -117,6 +117,25 @@ namespace km
                 kmScalar to; 
                 return segmentIntersectsSegment( other, tt, to, outPoint );
             }
+            
+            inline kmScalar minimumDistance2ToPoint(const vec2 &pt){
+                boundvec2 perpendicular;
+                perpendicular.pos = pt; 
+                perpendicular.vec = vec2(vec.y, -vec.x); 
+
+                kmScalar t, otherT;
+                vec2 thisPt;
+                intersects(perpendicular, t , otherT, thisPt); 
+                if(t<0.0){
+                    thisPt = pt - pos;
+                }else if(t > 1.0){
+                    thisPt = pt - (pos + vec);
+                }else{
+                    thisPt -= pt;
+                }
+                return thisPt.lengthSq();
+            }
+            
 	};
 	
 } //end of namespace km

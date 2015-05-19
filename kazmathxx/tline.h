@@ -34,6 +34,21 @@ public:
         return (t*m + c);
     }
 
+    bool solve(const kmScalar desiredValue,
+               kmScalar &outT){
+        if(m != 0){
+            outT = (desiredValue - c)/m;
+            return true;
+        }else if( desiredValue + kmEpsilon > c && 
+                  desiredValue - kmEpsilon < c ){
+            outT = 0; // but there are infinite 
+                          // values that give the desiredValue
+            return true;
+        }else{
+            return false;
+        }
+    }
+
     void sample(unsigned int nSamples,
                 const kmScalar tbegin,
                 const kmScalar tstep,

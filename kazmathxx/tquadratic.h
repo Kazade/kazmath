@@ -2,6 +2,7 @@
 #define _KAZMATH_TQUADRATIC_H
 
 #include "../kazmath/utility.h"
+#include "tline.h"
 
 namespace km
 {
@@ -63,6 +64,10 @@ public:
                 return 1;
             }
         }
+    }
+    
+    void derive(tline &outLine){
+        outLine.set(2*a, b);
     }
 
     void sample(int nSamples, 
