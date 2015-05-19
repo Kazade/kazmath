@@ -2,7 +2,7 @@
 #define _KAZMATH_TPARABOLA_H
 
 #include "tquadratic.h"
-#include "trect.h"
+#include "tline.h"
 #include "vec2.h"
 #include "tcurve2.h"
 
@@ -12,7 +12,7 @@ namespace km
 class tparabola
 {
 public: 
-    trect       xfunction;
+    tline       xfunction;
     tquadratic  yfunction;
 
     tparabola(kmScalar xM, 
@@ -28,7 +28,7 @@ public:
                           kmScalar &segmentT1, kmScalar &parabolaT1, vec2 &outPt1)
     {
         kmScalar pt0, pt1, rt0, rt1;
-        int res = intersectRect(segment, pt0, pt1, rt0, rt1);
+        int res = intersectline(segment, pt0, pt1, rt0, rt1);
         if(res > 0){
             int notinsegment = 0;
             if(rt0 < 0 || rt0 > 1.0){
@@ -59,11 +59,11 @@ public:
         return res;
     }
 
-    int intersectRect(const boundvec2 &bvec, 
+    int intersectline(const boundvec2 &bvec, 
                       kmScalar &outTParabola0,
                       kmScalar &outTParabola1,
-                      kmScalar &outTRect0,
-                      kmScalar &outTRect1)
+                      kmScalar &outtline0,
+                      kmScalar &outtline1)
     {
         kmScalar tmpA = yfunction.a * bvec.vec.x;
         kmScalar tmpB = yfunction.b * bvec.vec.x - xfunction.m * bvec.vec.y;
@@ -73,9 +73,9 @@ public:
         tquadratic tmp(tmpA, tmpB, tmpC);
         int res = tmp.solve(0.0f, outTParabola0, outTParabola1);
         if(res > 0){
-            outTRect0 = (xfunction.m * outTParabola0 + xfunction.c - bvec.pos.x) / bvec.vec.x;
+            outtline0 = (xfunction.m * outTParabola0 + xfunction.c - bvec.pos.x) / bvec.vec.x;
             if(res > 1){
-                outTRect1 = (xfunction.m * outTParabola1 + xfunction.c - bvec.pos.x) / bvec.vec.x;
+                outtline1 = (xfunction.m * outTParabola1 + xfunction.c - bvec.pos.x) / bvec.vec.x;
             }
         }
         return res;
