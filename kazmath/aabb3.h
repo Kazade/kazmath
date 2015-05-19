@@ -23,8 +23,8 @@ ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 */
 
-#ifndef KAZMATH_AABB_H_INCLUDED
-#define KAZMATH_AABB_H_INCLUDED
+#ifndef KAZMATH_AABB3D_H_INCLUDED
+#define KAZMATH_AABB3D_H_INCLUDED
 
 #include "vec3.h"
 #include "utility.h"
@@ -37,7 +37,7 @@ extern "C" {
  * A struture that represents an axis-aligned
  * bounding box.
  */
-typedef struct kmAABB33 {
+typedef struct kmAABB3 {
     kmVec3 min; /** The max corner of the box */
     kmVec3 max; /** The min corner of the box */
 } kmAABB3;
@@ -48,6 +48,7 @@ int kmAABB3ContainsPoint(const kmAABB3* pBox, const kmVec3* pPoint);
 kmAABB3* kmAABB3Assign(kmAABB3* pOut, const kmAABB3* pIn);
 kmAABB3* kmAABB3Scale(kmAABB3* pOut, const kmAABB3* pIn, kmScalar s);
 kmBool kmAABB3IntersectsTriangle(kmAABB3* box, const kmVec3* p1, const kmVec3* p2, const kmVec3* p3);
+kmBool kmAABB3IntersectsAABB(const kmAABB3* box, const kmAABB3* other);
 kmEnum kmAABB3ContainsAABB(const kmAABB3* container, const kmAABB3* to_check);
 kmScalar kmAABB3DiameterX(const kmAABB3* aabb);
 kmScalar kmAABB3DiameterY(const kmAABB3* aabb);
